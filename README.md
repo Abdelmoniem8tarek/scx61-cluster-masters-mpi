@@ -8,7 +8,7 @@ SCx61 Distributed Computing, BFCAI Benha University, Fall 2026.
 
 | Name | GitHub |
 |------|--------|
-| Saif | @saifnassereldeep-ai |
+| Saif Nasser Abdrabbo Abdelnabi Eldeeb | @saifnassereldeep-ai |
 | Abdelmoniem Tarek Abdelmoniem | @Abdelmoniem8tarek |
 | Ammar Yasser Abdallah Ali | @ayabdalla11112005-bit |
 | Obeida Magdy Elkotb Ibrahim | @obidaelsabaa |
@@ -66,4 +66,5 @@ TBD.
 ## Acknowledgements
 
 SCx61 Distributed Computing course, instructor and TA. Reference: van de Geijn and Watts, SUMMA (1997).
+
 
