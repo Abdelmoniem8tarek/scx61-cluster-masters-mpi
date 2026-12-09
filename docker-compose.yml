@@ -1,0 +1,7 @@
+services:
+  mpi:
+    build: .
+    container_name: scx61-mpi
+    volumes:
+      - .:/app
+    command: sleep infinity
