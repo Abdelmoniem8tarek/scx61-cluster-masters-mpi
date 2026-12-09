@@ -30,7 +30,7 @@ TBD: processes, what each one does, and what data moves between them (1D: rows o
 
 ## Our extension
 
-Fault-tolerance test: we kill one worker (rank) in the middle of a run and record what happens (hang, error, or recovery), then document how the system behaves and what we changed.
+Crossover analysis: we measure time vs matrix size for single-machine NumPy, the 1D row split and the 2D block split, and find the matrix size where MPI starts to beat NumPy (or show that it never does on this cluster).
 
 ## Quick start
 
@@ -66,5 +66,6 @@ TBD.
 ## Acknowledgements
 
 SCx61 Distributed Computing course, instructor and TA. Reference: van de Geijn and Watts, SUMMA (1997).
+
 
 
