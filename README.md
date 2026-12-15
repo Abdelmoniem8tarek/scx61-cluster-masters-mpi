@@ -16,8 +16,10 @@ SCx61 Distributed Computing, BFCAI Benha University, Fall 2026.
 
 ## Demo
 
-Video link: TBD
-
+![Containers running](docs/screenshots/containers.jpeg)
+![make run output](docs/screenshots/run.jpeg)
+![Correctness test passing](docs/screenshots/test.jpeg)
+![make bench output](docs/screenshots/bench.jpeg)
 ## The problem
 
 Matrix multiplication is the core of ML and simulation. For large matrices, one machine may be too slow or run out of memory. We measure at which matrix size an MPI cluster starts to beat optimized NumPy on one machine, or show that it never does on this cluster.
