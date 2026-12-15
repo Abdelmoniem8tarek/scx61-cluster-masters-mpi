@@ -39,6 +39,7 @@ Crossover analysis: we measure time vs matrix size for single-machine NumPy, the
 
 ## Quick start
 
+```bash
 git clone https://github.com/Abdelmoniem8tarek/scx61-cluster-masters-mpi.git
 cd scx61-cluster-masters-mpi
 docker compose up -d --build
@@ -46,6 +47,7 @@ make run
 make test
 make bench
 docker compose down
+```
 
 ## Results
 
