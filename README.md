@@ -46,7 +46,12 @@ TBD: benchmark table (matrix size, workers, time, speedup, efficiency) and docs/
 
 ## Correctness
 
-TBD: tests/test_correctness.py compares serial and distributed results and prints PASS / FAIL.
+`tests/test_correctness.py` generates two random 256x256 matrices on rank 0, runs
+both the 1D row-split and the 2D block-split multiplications, and compares each
+result against NumPy's `A @ B` using `np.allclose` (default tolerances, so tiny
+floating-point differences from the different summation order are accepted).
+It prints `1D vs serial: PASS/FAIL` and `2D vs serial: PASS/FAIL`, and exits with
+code 0 only if both pass. Run it with `make test`.
 
 ## What broke and how we fixed it
 
@@ -54,7 +59,18 @@ TBD. See docs/FAILURE_LOG.md.
 
 ## Limitations and next steps
 
-TBD.
+- 1D: `n` must be divisible by the number of processes (rows = n // size).
+  There is no check, so other sizes fail or give wrong results.
+- 2D (SUMMA): the number of processes must be a perfect square (4, 9, 16, ...)
+  and `n` must be divisible by its square root; otherwise an assertion fails.
+- In 1D every process receives the full matrix B (broadcast), so memory per
+  process is not reduced for B.
+- Rank 0 creates the full A and B, scatters them and gathers C, so it is a
+  communication and memory bottleneck.
+- Benchmark times include the scatter/broadcast/gather communication, not only
+  the multiplication.
+- Correctness is tested only for n = 256 with one process count, and results are
+  compared with `np.allclose`, not bit-exact.
 
 ## Tech stack
 
