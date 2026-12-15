@@ -1,4 +1,4 @@
-import sys
+﻿import sys
 import time
 
 import numpy as np
@@ -19,6 +19,11 @@ def run(n, seed=42):
 
 if __name__ == "__main__":
     sizes = [int(x) for x in sys.argv[1:]] or [256, 512, 1024, 2048]
+
+    # Warm-up BLAS/NumPy before timing any benchmarked size
+    _w_a, _w_b = make_matrices(128, seed=0)
+    _ = _w_a @ _w_b
+
     print("n,time_s,checksum")
     for n in sizes:
         C, dt = run(n)
