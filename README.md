@@ -18,15 +18,16 @@ SCx61 Distributed Computing, BFCAI Benha University, Fall 2026.
 
 Video link: TBD
 
-## The problem
-
-Matrix multiplication is the core of ML and simulation. For large matrices, one machine may be too slow or run out of memory. We measure at which matrix size an MPI cluster starts to beat optimized NumPy on one machine, or show that it never does on this cluster.
-
 ## Architecture
 
-![architecture](docs/architecture.png)
+![MPI data flow for the 1D row split and 2D SUMMA block split](docs/architecture.png)
 
-TBD: processes, what each one does, and what data moves between them (1D: rows of A scattered, B broadcast; 2D: blocks on a process grid with row/column sub-communicators).
+- **MPI ranks.** Rank 0 creates matrices `A` and `B`. All ranks compute their assigned parts, and rank 0 assembles the result `C`.
+- **1D distribution.** `Scatter` sends each rank a group of rows from `A`, and `Bcast` sends the full matrix `B` to every rank.
+- **1D result.** Each rank multiplies its rows by `B`. `Gather` sends the resulting rows back to rank 0 in rank order.
+- **2D distribution.** Ranks form a `q × q` grid. Each rank gets a block of `A` and a block of `B`. `Split` creates communicators for the grid rows and columns.
+- **2D result (SUMMA).** At each step `k`, `Bcast` shares `A[i,k]` along row `i` and `B[k,j]` along column `j`. Each rank adds their product to its output block. Rank 0 gathers and reassembles the blocks.
+
 
 ## Our extension
 
