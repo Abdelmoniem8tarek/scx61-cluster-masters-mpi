@@ -12,7 +12,7 @@ SCx61 Distributed Computing, BFCAI Benha University, Fall 2026.
 | Abdelmoniem Tarek Abdelmoniem | @Abdelmoniem8tarek |
 | Ammar Yasser Abdallah Ali | @ayabdalla11112005-bit |
 | Obeida Magdy Elkotb Ibrahim | @obidaelsabaa |
-| Abdelrahman Sabahi Ahmed Elsayed | @AbdoSabahi |
+| Abdelrahman Sabahy Ahmed Elsayed | @AbdoSabahi |
 
 ## Demo
 
