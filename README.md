@@ -18,6 +18,10 @@ SCx61 Distributed Computing, BFCAI Benha University, Fall 2026.
 
 Video link: TBD
 
+## The problem
+
+Matrix multiplication is the core of ML and simulation. For large matrices, one machine may be too slow or run out of memory. We measure at which matrix size an MPI cluster starts to beat optimized NumPy on one machine, or show that it never does on this cluster.
+
 ## Architecture
 
 ![MPI data flow for the 1D row split and 2D SUMMA block split](docs/architecture.png)
