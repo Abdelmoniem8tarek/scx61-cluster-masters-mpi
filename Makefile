@@ -16,4 +16,4 @@ test:
 > docker compose exec mpi mpirun -n 4 python tests/test_correctness.py
 
 bench:
-> docker compose exec mpi python benchmarks/run_benchmark.py
+> docker compose exec mpi bash benchmarks/run_benchmarks.sh
