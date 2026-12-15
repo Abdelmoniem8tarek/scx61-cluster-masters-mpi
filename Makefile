@@ -10,7 +10,7 @@ down:
 > docker compose down
 
 run:
-> docker compose exec mpi mpirun -n 4 python src/mpi/matmul_1d.py
+> docker compose exec mpi mpirun -n 4 python src/distributed/matmul_mpi.py 1d 256 512
 
 test:
 > docker compose exec mpi mpirun -n 4 python tests/test_correctness.py
