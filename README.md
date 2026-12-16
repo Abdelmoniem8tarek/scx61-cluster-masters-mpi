@@ -16,9 +16,12 @@ SCx61 Distributed Computing, BFCAI Benha University, Fall 2026.
 
 ## Demo
 
+
+Video link: TBD
+
 ![Containers running](docs/screenshots/containers.jpeg)
 ![make run output](docs/screenshots/run.jpeg)
-![Correctness test passing](docs/screenshots/test.jpeg)
+![Correctness test passing](docs/screenshots/test.png)
 ![make bench output](docs/screenshots/bench.jpeg)
 ## The problem
 
