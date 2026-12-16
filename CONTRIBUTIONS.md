@@ -2,11 +2,8 @@
 
 | Name | GitHub | Owned files/parts | % |
 |------|--------|-------------------|---|
-| Saif Nasser Abdrabbo Abdelnabi Eldeeb | @saifnassereldeep-ai | src/serial/, data/ | TBD |
-| Abdelmoniem Tarek Abdelmoniem | @Abdelmoniem8tarek | TBD | TBD |
-| Ammar Yasser | @ayabdalla11112005-bit | TBD | TBD |
-| Obida Magdy Elkotb Ibrahim | @obidaelsabaa | TBD | TBD |
-| Abdelrahman Mohamed Elsayed Abdellatif | @AbdoSabahi | TBD | TBD |
-
-
-| Abdelrahman Sabahi | @AbdoSabahi | TBD | AbdoSabahi |
+| Saif Nasser Abdrabbo Abdelnabi Eldeeb | @saifnassereldeep-ai | Serial, 1D and 2D MPI code, correctness test, Docker setup, benchmark scripts; final update of Results, chart and README | TBD |
+| Abdelmoniem Tarek Abdelmoniem | @Abdelmoniem8tarek | NumPy warm-up, benchmark re-run, failure log | TBD |
+| Ammar Yasser Abdallah Ali | @ayabdalla11112005-bit | First version of the plotting script, speedup chart and results table | TBD |
+| Obeida Magdy Elkotb Ibrahim | @obidaelsabaa | Architecture diagram and README Architecture section | TBD |
+| Abdelrahman Sabahy Ahmed Elsayed | @AbdoSabahi | Makefile, .gitattributes, Correctness and Limitations sections, screenshots upload (captured on Saif's machine) | TBD |

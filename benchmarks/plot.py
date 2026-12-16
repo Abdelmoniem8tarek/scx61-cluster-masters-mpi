@@ -1,27 +1,21 @@
-import pandas as pd
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import pandas as pd
 
 df = pd.read_csv("benchmarks/results.csv")
+fig, axes = plt.subplots(1, 2, figsize=(11, 5), sharey=True)
 
-plt.figure(figsize=(10, 6))
-
-for mode in df["mode"].unique():
-    for n in df["n"].unique():
-        data = df[(df["mode"] == mode) & (df["n"] == n)]
+for ax, mode in zip(axes, ["1d", "2d"]):
+    for n, data in df[df["mode"] == mode].groupby("n"):
         data = data.sort_values("workers")
+        ax.plot(data["workers"], data["speedup"], marker="o", label=f"n={n}")
+    ax.plot([1, 4], [1, 4], "k--", label="ideal")
+    ax.set_title(f"{mode.upper()} speedup")
+    ax.set_xlabel("Workers")
+    ax.set_xticks([1, 2, 4])
+    ax.grid(True)
+    ax.legend()
 
-        plt.plot(
-            data["workers"],
-            data["speedup"],
-            marker="o",
-            label=f"{mode}, n={n}"
-        )
-
-plt.xlabel("Number of Workers")
-plt.ylabel("Speedup")
-plt.title("Parallel Performance Speedup")
-plt.legend()
-plt.grid(True)
-
-plt.savefig("docs/speedup.png", dpi=300, bbox_inches="tight")
-plt.show()
+axes[0].set_ylabel("Speedup")
+fig.savefig("docs/speedup.png", dpi=200, bbox_inches="tight")

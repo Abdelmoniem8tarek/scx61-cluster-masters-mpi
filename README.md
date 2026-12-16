@@ -1,6 +1,6 @@
 # Cluster Masters: Matrix Multiplication on an MPI Cluster
 
-When does a cluster beat one machine running optimized NumPy? We compare a 1D row split (Scatter) and a 2D block split (sub-communicators) against single-machine NumPy. Results: TBD (to be measured).
+When does a cluster beat one machine running optimized NumPy? We compare a 1D row split (Scatter) and a 2D block split (sub-communicators) against single-machine NumPy. Result: up to 2.35x speedup on 4 workers, but MPI did not beat multi-threaded NumPy up to n=4096.
 
 ## Team
 
@@ -56,34 +56,43 @@ docker compose down
 
 ## Results
 
-| Mode | Matrix Size (N) | Workers | Median Time (s) | Speedup | Efficiency | vs NumPy |
-|------|-----------------|---------|-----------------|---------|------------|----------|
-| 1d   | 512x512         | 1       | 0.0081          | 1.00x   | 100%       | 1.30x    |
-| 1d   | 1024x1024       | 1       | 0.0514          | 1.00x   | 100%       | 0.59x    |
-| 1d   | 2048x2048       | 1       | 0.3650          | 1.00x   | 100%       | 0.46x    |
-| 1d   | 4096x4096       | 1       | 2.8786          | 1.00x   | 100%       | 0.48x    |
-| 1d   | 512x512         | 2       | 0.0060          | 1.35x   | 67%        | 1.75x    |
-| 1d   | 1024x1024       | 2       | 0.0298          | 1.72x   | 86%        | 1.01x    |
-| 1d   | 2048x2048       | 2       | 0.2210          | 1.65x   | 83%        | 0.75x    |
-| 1d   | 4096x4096       | 2       | 1.6447          | 1.75x   | 88%        | 0.85x    |
-| 1d   | 512x512         | 4       | 0.0093          | 0.87x   | 22%        | 1.13x    |
-| 1d   | 1024x1024       | 4       | 0.0325          | 1.58x   | 40%        | 0.93x    |
-| 1d   | 2048x2048       | 4       | 0.2115          | 1.73x   | 43%        | 0.79x    |
-| 1d   | 4096x4096       | 4       | 1.5167          | 1.90x   | 47%        | 0.92x    |
-| 2d   | 512x512         | 1       | 0.0163          | 1.00x   | 100%       | 0.64x    |
-| 2d   | 1024x1024       | 1       | 0.0807          | 1.00x   | 100%       | 0.37x    |
-| 2d   | 2048x2048       | 1       | 0.5889          | 1.00x   | 100%       | 0.28x    |
-| 2d   | 4096x4096       | 1       | 4.1500          | 1.00x   | 100%       | 0.34x    |
-| 2d   | 512x512         | 4       | 0.0149          | 1.09x   | 27%        | 0.70x    |
-| 2d   | 1024x1024       | 4       | 0.0684          | 1.18x   | 29%        | 0.44x    |
-| 2d   | 2048x2048       | 4       | 0.3100          | 1.90x   | 47%        | 0.54x    |
-| 2d   | 4096x4096       | 4       | 2.0327          | 2.04x   | 51%        | 0.69x    |
-| numpy| 512x512         | 1       | 0.0105          | 1.00x   | 100%       | 1.00x    |
-| numpy| 1024x1024       | 1       | 0.0301          | 1.00x   | 100%       | 1.00x    |
-| numpy| 2048x2048       | 1       | 0.1668          | 1.00x   | 100%       | 1.00x    |
-| numpy| 4096x4096       | 1       | 1.3936          | 1.00x   | 100%       | 1.00x    |
+| Mode | N | Workers | Median time (s) | Speedup | Efficiency | vs NumPy |
+|---|---|---|---|---|---|---|
+| 1d | 512 | 1 | 0.0073 | 1.00x | 100% | 0.63x |
+| 1d | 1024 | 1 | 0.0479 | 1.00x | 100% | 0.34x |
+| 1d | 2048 | 1 | 0.3362 | 1.00x | 100% | 0.35x |
+| 1d | 4096 | 1 | 2.5800 | 1.00x | 100% | 0.34x |
+| 1d | 512 | 2 | 0.0053 | 1.38x | 69% | 0.87x |
+| 1d | 1024 | 2 | 0.0280 | 1.71x | 86% | 0.59x |
+| 1d | 2048 | 2 | 0.1958 | 1.72x | 86% | 0.60x |
+| 1d | 4096 | 2 | 1.4887 | 1.73x | 87% | 0.59x |
+| 1d | 512 | 4 | 0.0066 | 1.11x | 28% | 0.70x |
+| 1d | 1024 | 4 | 0.0209 | 2.29x | 57% | 0.79x |
+| 1d | 2048 | 4 | 0.1521 | 2.21x | 55% | 0.77x |
+| 1d | 4096 | 4 | 1.1002 | 2.35x | 59% | 0.80x |
+| 2d | 512 | 1 | 0.0139 | 1.00x | 100% | 0.33x |
+| 2d | 1024 | 1 | 0.0700 | 1.00x | 100% | 0.24x |
+| 2d | 2048 | 1 | 0.4787 | 1.00x | 100% | 0.25x |
+| 2d | 4096 | 1 | 3.4300 | 1.00x | 100% | 0.26x |
+| 2d | 512 | 4 | 0.0142 | 0.98x | 24% | 0.32x |
+| 2d | 1024 | 4 | 0.0599 | 1.17x | 29% | 0.28x |
+| 2d | 2048 | 4 | 0.2797 | 1.71x | 43% | 0.42x |
+| 2d | 4096 | 4 | 1.4885 | 2.30x | 58% | 0.59x |
+| numpy | 512 | 1 | 0.0046 | 1.00x | 100% | 1.00x |
+| numpy | 1024 | 1 | 0.0165 | 1.00x | 100% | 1.00x |
+| numpy | 2048 | 1 | 0.1177 | 1.00x | 100% | 1.00x |
+| numpy | 4096 | 1 | 0.8806 | 1.00x | 100% | 1.00x |
 
 ![Speedup Chart](docs/speedup.png)
+
+MPI never beat NumPy up to n=4096; the best speedup on 4 workers was 2.35x (1D, n=4096).
+
+- Scaling stops because of communication: 1D broadcasts all of B to every rank, and rank 0 alone scatters and gathers the data.
+- Small matrices have too little computation to pay for that overhead (1D, n=512: 1.11x on 4 workers).
+- The NumPy comparison is not thread-for-thread: each MPI rank is limited to 1 thread, while the serial NumPy run is not limited.
+
+2D was not measured on 2 workers because it needs a square number of processes.
+
 ## Correctness
 
 `tests/test_correctness.py` generates two random 256x256 matrices on rank 0, runs
@@ -95,7 +104,9 @@ code 0 only if both pass. Run it with `make test`.
 
 ## What broke and how we fixed it
 
-TBD. See docs/FAILURE_LOG.md.
+Windows CRLF line endings broke the benchmark script inside Docker; we stripped the `\r` characters.
+The first NumPy timing included start-up cost, so we added a warm-up run.
+Details: [docs/FAILURE_LOG.md](docs/FAILURE_LOG.md)
 
 ## Limitations and next steps
 
